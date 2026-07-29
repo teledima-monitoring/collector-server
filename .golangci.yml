@@ -1,0 +1,33 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - unused
+    - gocritic
+    - unconvert
+    - wastedassign
+
+formatters:
+  enable:
+    - gofmt
+    - gofumpt
+  disable:
+    - gci
+    - goimports
+    - golines
+
+issues:
+  exclude-dirs:
+    - .continue
+    - .agents
+  exclude-rules:
+    # Allow unused parameters during development
+    - linters:
+        - revive
+      text: "unused-parameter"
